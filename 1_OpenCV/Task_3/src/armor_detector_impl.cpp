@@ -4,7 +4,7 @@
 #include <opencv2/core/mat.hpp>
 #include <opencv2/core/types.hpp>
 #include <opencv2/opencv.hpp>
-#include<vector>
+#include <vector>
 struct lightsv{
     int color;
     cv::Point2f top,bottom,midpoint;
@@ -49,7 +49,10 @@ std::vector<std::vector<cv::Point2i>> Detect(const cv::Mat& src) {
     std::vector<std::vector<cv::Point>> counter;
     cv::Mat gray,h,v,mask,a,vis;
     cv::cvtColor(src, gray, cv::COLOR_BGR2GRAY);
-    cv::threshold(gray, mask,205,  255,  cv::THRESH_BINARY);
+    cv::threshold(gray, mask,190,  255,  cv::THRESH_BINARY);
+    //开运算
+    cv::morphologyEx(mask, mask, cv::MORPH_OPEN,
+                     cv::getStructuringElement(cv::MORPH_RECT, cv::Size(3, 3)));
     cv::findContours(mask,counter,cv::RETR_EXTERNAL,cv::CHAIN_APPROX_SIMPLE);
    
     for(int i = 0; i < counter.size(); i++)

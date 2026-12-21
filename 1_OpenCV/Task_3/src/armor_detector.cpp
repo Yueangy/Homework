@@ -87,13 +87,16 @@ void findlight(cv::Mat& src ,cv::Mat& dst){
     std::vector<std::vector<cv::Point>> counter;
     cv::Mat gray,h,v,mask,a,vis;
     cv::cvtColor(src, gray, cv::COLOR_BGR2GRAY);
-    cv::threshold(gray, mask,205,  255,  cv::THRESH_BINARY);
+    cv::threshold(gray, mask,190,  255,  cv::THRESH_BINARY);
+    cv::morphologyEx(mask, mask, cv::MORPH_OPEN,
+                     cv::getStructuringElement(cv::MORPH_RECT, cv::Size(3, 3)));
     cv::findContours(mask,counter,cv::RETR_EXTERNAL,cv::CHAIN_APPROX_SIMPLE);
    
     for(int i = 0; i < counter.size(); i++)
     {
         cv::RotatedRect rect = cv::minAreaRect(counter[i]);
         if (cv::contourArea(counter[i]) < 20) continue; 
+
         //几何判断
         cv::Point2f point[4];
         rect.points(point);
@@ -188,7 +191,7 @@ int main (){
     //     cv::waitKey(0); // Wait for a key press to show the next image
     // }
     cv::VideoCapture cap(
-        "videos/armor.avi");            // 相对/绝对路径都行，但路径要真实存在
+        "videos/Video_20261220175315365.avi");            // 相对/绝对路径都行，但路径要真实存在
     if (!cap.isOpened()) {
         std::cerr << "打不开视频\n";
         return -1;
@@ -214,6 +217,7 @@ int main (){
     
     while (true)
     {
+        
         if (!cap.read(frame)) break;     
         if (frame.empty()) continue;      
 
